@@ -1,3 +1,6 @@
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
 from pprint import pprint
 import numpy as np
 
@@ -49,3 +52,61 @@ ball_position = np.array(ball[2:4])
 player_positions = np.array([
     player[2:4] for player in players
 ])
+
+
+fig, ax = plt.subplots(figsize=(12, 6))
+
+ax.set_xlim(0, 94)
+ax.set_ylim(0, 50)
+
+ax.set_aspect("equal")
+ax.grid(True)
+
+
+
+
+
+toronto = ax.scatter([], [], color="red")
+charlotte = ax.scatter([], [], color="blue")
+basketball = ax.scatter([], [], color="orange")
+
+def update(frame):
+
+    moment = moments[frame]
+    entities = moment[5]
+
+    toronto_positions = [
+        player[2:4] for player in entities
+        if player[0] == 1610612761
+    ]
+
+    toronto.set_offsets(toronto_positions)
+    
+
+    charlotte_positions = [
+        player[2:4] for player in entities
+        if player[0] == 1610612766
+
+    ]
+
+    charlotte.set_offsets(charlotte_positions)
+
+    basketball_positions = [
+        basketball[2:4] for basketball in entities
+        if basketball[0] == -1
+    ]
+
+    basketball.set_offsets(basketball_positions)
+
+
+animation = FuncAnimation(
+    fig,
+    update,
+    frames=len(moments),
+    interval=40,
+    repeat=True
+)
+
+plt.show()
+
+plt.show()
