@@ -22,13 +22,27 @@ print(data.keys())
 print(len(data["events"]))
 
 
-event = data["events"][100]
+unique_moments = {}
+
+for event in data["events"]:
+    for moment in (event["moments"] or []):
+
+        timestamp = moment[1]
+
+        unique_moments[timestamp] = moment
+
+moments = sorted(
+    unique_moments.values(),
+    key=lambda moment: moment[1]
+)
+
+print("Total unique frames:", len(moments))
 
 print(type(event))
 print(event.keys())
 
 
-moments = event["moments"]
+
 
 print(type(moments))
 print(len(moments))
